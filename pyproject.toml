@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "virtual-piano"
+dynamic = ["version"]
+description = "Play a full 88-key piano on any desk using a webcam and hand tracking."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "edwardperxz" }]
+requires-python = ">=3.9,<3.13"
+keywords = ["piano", "computer-vision", "mediapipe", "opencv", "hand-tracking", "augmented-reality"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    "opencv-python>=4.8",
+    "mediapipe>=0.10.9,<0.10.22",
+    "numpy>=1.23,<2",
+    "pygame>=2.5",
+    "pygrabber>=0.2; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+virtual-piano = "virtual_piano.cli:main"
+
+[project.urls]
+Source = "https://github.com/edwardperxz/Virtual_Piano_With_Computer_Vision"
+Issues = "https://github.com/edwardperxz/Virtual_Piano_With_Computer_Vision/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "virtual_piano.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+virtual_piano = ["assets/sounds/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
